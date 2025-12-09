@@ -1,0 +1,72 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: monospace;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background: black;
+  color: white;
+}
+main {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box {
+  height: 400px;
+  width: 300px;
+  border-radius: 10px;
+  border: 5px solid transparent;
+  position: relative;
+  animation: rotateAnime 3s linear infinite;
+  transition: all linear 0.2s;
+}
+.box img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.box h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  white-space: nowrap;
+}
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes rotateAnime {
+  from {
+    --gradient-angle: 0deg;
+  }
+  to {
+    --gradient-angle: 360deg;
+  }
+}
+
+.box:hover {
+  cursor: pointer;
+  text-shadow: 5px 5px 5px #e65b9c;
+  box-shadow: 0 0 100px #c03275;
+  background: conic-gradient(
+      from var(--gradient-angle),
+      #c03275,
+      black,
+      #c03275
+    )
+    border-box;
+}
